@@ -114,8 +114,8 @@ def obra(k,v,i):
 <div class="ct-obra__txt ct-corre" style="--d:{'-' if i%2 else ''}2.5rem"><p class="ct-obra__zona">{v['z']}</p><h3><a href="proyecto-{k}.html">{v['n']}</a></h3><p>{v['c']}</p>
 <dl><div><dt>Estado</dt><dd>{P('A confirmar')}</dd></div><div><dt>Unidades</dt><dd>{P('A confirmar')}</dd></div><div><dt>Entrega</dt><dd>{P('A confirmar')}</dd></div></dl>
 <a class="ct-enlace" href="proyecto-{k}.html" aria-label="Ver el proyecto {v['n']}">Ver el proyecto {FL}</a></div></article>'''
-CINTA_T=['Piedra','Agua','Sombra','Madera','Luz','Jacarandá']
-tira='<ul{}>'+''.join(f'<li>{t}{LOGO}</li>' for t in CINTA_T*2)+'</ul>'
+MATERIAS=['Piedra','Agua','Sombra','Madera','Luz','Jacarandá']
+materias='<ul class="ct-materias" aria-label="Con qué trabajamos">'+''.join(f'<li style="--i:{i}">{t}</li>' for i,t in enumerate(MATERIAS))+'</ul>'
 ZONAS=[('Vicente López',24,13),('Núñez',36,27),('Bajo Belgrano',42,41),('Colegiales',22,54),('Palermo',46,62),('Puerto Madero',56,82)]
 MAPA='''<svg viewBox="0 0 100 94" preserveAspectRatio="none" aria-hidden="true"><path d="M27 0C31 9 41 13 44 23S55 38 60 45s6 14 14 19 9 16 13 21 9 5 13 9V0Z" fill="#B7A78F"/><path d="M36 0c4 9 13 12 16 22s11 14 16 21 7 14 14 19 10 13 18 18M47 0c4 8 12 12 15 21s11 13 16 20 9 12 22 20M60 0c4 7 10 11 13 19s12 12 27 22" fill="none" stroke="#CBBDA7" stroke-width=".5"/><path d="M0 22l37-12M0 47l50-16M0 73l66-22M10 94L30 6M36 94L52 32M62 94l8-32" fill="none" stroke="#EBE6DC" stroke-width=".7"/></svg>'''
 ARMA=f'''<!-- SECCION: arma -->
@@ -135,11 +135,11 @@ INDEX=f'''{CORTE}
 <section class="ct-origen" data-tema="oscuro"><div class="ct-origen__texto"><h2 class="ct-corre">Un edificio se nota en los bordes.</h2><p class="ct-corre" style="--d:2.5rem">En la junta de la piedra, en la sombra del balcón, en el silencio del palier. Ahí ponemos el tiempo.</p></div>
 <figure><div class="ct-losas">{img('pileta',ESP[0][3])}</div><figcaption>Pileta cubierta. Imagen ilustrativa.</figcaption></figure></section>
 <!-- /SECCION: origen -->
-<!-- SECCION: cinta -->
-<div class="ct-cinta" aria-hidden="true"><div class="ct-cinta__banda"><div class="ct-cinta__tira">{tira.format('')}{tira.format('')}</div></div></div>
-<!-- /SECCION: cinta -->
+<!-- SECCION: materias -->
+<div class="ct-materias-caja" data-tema="oscuro">{materias}</div>
+<!-- /SECCION: materias -->
 <!-- SECCION: proyectos -->
-<section class="ct-proyectos ct-diagonal" id="proyectos" data-tema="claro"><h2 class="ct-corre">Tres maneras de vivir Buenos Aires</h2>{''.join(obra(k,v,i) for i,(k,v) in enumerate(OBRAS.items()))}</section>
+<section class="ct-proyectos" id="proyectos" data-tema="claro"><h2 class="ct-corre">Tres maneras de vivir Buenos Aires</h2>{''.join(obra(k,v,i) for i,(k,v) in enumerate(OBRAS.items()))}</section>
 <!-- /SECCION: proyectos -->
 {ARMA}
 <!-- SECCION: espacios -->

@@ -18,8 +18,7 @@
   /* Apariciones: losas que se corren */
   if(!calma)$('.ct-losas').forEach(function(l){for(var n=0;n<5;n++){var i=document.createElement('i');i.style.setProperty('--n',n);i.setAttribute('aria-hidden','true');l.appendChild(i)}});
   var ver=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('es-visto');ver.unobserve(e.target)}})},{threshold:.12});
-  $('.ct-losas,.ct-corre').forEach(function(e){ver.observe(e)});
-  var act=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('es-activa',e.isIntersecting)})}); $('.ct-cinta').forEach(function(e){act.observe(e)});
+  $('.ct-losas,.ct-corre,.ct-materias').forEach(function(e){ver.observe(e)});
 
   /* Rieles */
   $('[data-riel]').forEach(function(s){
