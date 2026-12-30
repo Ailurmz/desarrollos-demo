@@ -1,6 +1,6 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
-body{margin:0;background:var(--c-cafe);color:var(--c-tinta);font:400 var(--t-m)/1.55 var(--f-texto);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--c-negro);color:var(--c-tinta);font:400 var(--t-m)/1.55 var(--f-texto);-webkit-font-smoothing:antialiased}
 main{background:var(--c-arena);overflow-x:clip}
 h1,h2,h3,p,figure,ul,ol,dl,dd,fieldset{margin:0;padding:0}
 ul,ol{list-style:none} fieldset{border:0;min-width:0}

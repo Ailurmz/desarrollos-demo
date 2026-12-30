@@ -6,7 +6,7 @@
   function css(c){return 'rgb('+c.join(',')+')'}
   function paso(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
   // progreso, fondo, color de la marca
-  var LUZ=[[0,[235,230,220],[110,93,77]],[.24,[221,212,197],[110,93,77]],[.52,[212,200,181],[100,83,68]],[.74,[205,191,171],[92,75,61]],[.93,[75,58,47],[216,203,182]],[1,[75,58,47],[216,203,182]]];
+  var LUZ=[[0,[20,16,13],[150,126,100]],[.24,[33,26,21],[150,126,100]],[.52,[48,37,29],[172,149,122]],[.74,[62,48,38],[196,176,150]],[.93,[20,16,13],[216,203,182]],[1,[20,16,13],[216,203,182]]];
   var TRAMOS=[[-1,-.5,.10,.15],[.19,.24,.40,.45],[.51,.57,.76,.81],[.85,.90,2,3]], DESTINOS=[0,.32,.72,1];
 
   function iniciar(sec){
@@ -31,7 +31,7 @@
     function medir(){var r=Math.min(devicePixelRatio||1,2);W=fijo.clientWidth;H=fijo.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);cx.imageSmoothingQuality='high';ultimo=-1}
     function dibujar(){
       var i=cercano(cuadro()); if(i<0||i===ultimo)return; ultimo=i; var im=juego.img[i], w,h,x,y;
-      if(juego.tipo==='m'){w=Math.min(W,(H-300)*.824);h=w*im.height/im.width;x=(W-w)/2;y=80}
+      if(juego.tipo==='m'){w=Math.min(W,(H-326)*.824);h=w*im.height/im.width;x=(W-w)/2;y=80}
       else if(vertical.matches){h=Math.min(W*.878,H*.56);w=h*im.width/im.height;x=(W-w)/2;y=110}
       else{h=Math.min(H*.92,W*.574);w=h*im.width/im.height;x=W*.62-w/2;y=H*1.02-h}
       cx.clearRect(0,0,W,H);cx.drawImage(im,x,y,w,h);
@@ -44,7 +44,7 @@
       var actual=0;
       etapas.forEach(function(e,j){var q=TRAMOS[j], en=paso(q[0],q[1],pos), sa=paso(q[2],q[3],pos), o=en*(1-sa); e.style.opacity=o; e.style.transform='translateX('+((1-en)*-48+sa*48)+'px)'; e.style.visibility=o>.02?'visible':'hidden'; if(pos>=q[0])actual=j});
       botones.forEach(function(b,j){j===actual?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
-      var osc=pos>.835; fijo.dataset.tema=osc?'oscuro':'claro'; fijo.style.color=osc?'var(--c-lino)':'var(--c-tinta)'; sec.dataset.tema=fijo.dataset.tema; if(cab&&sec.getBoundingClientRect().bottom>60)cab.dataset.tema=fijo.dataset.tema;
+      if(cab&&sec.getBoundingClientRect().bottom>60)cab.dataset.tema='oscuro';
     }
     function lazo(){raf=0; var d=meta-pos; pos=Math.abs(d)<.0006?meta:pos+d*.16; pintar(); dibujar(); if(pos!==meta&&visto)raf=requestAnimationFrame(lazo)}
     function pedir(){if(!raf)raf=requestAnimationFrame(lazo)}

@@ -40,7 +40,7 @@ def pagina(fn,titulo,desc,cuerpo,tema='claro',scripts=(),cab='',og='bosques',act
 <meta name="claude:search" content="Demo web de Cantera, una desarrolladora inmobiliaria ficticia de Buenos Aires. {desc} En el inicio, un bloque de travertino se transforma en edificio al bajar.">
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="{'#EBE6DC' if tema=='claro' else '#4B3A2F'}">
+<meta name="theme-color" content="{'#EBE6DC' if tema=='claro' else '#14100D'}">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_AR"><meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:image" content="assets/img/og.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <script>document.documentElement.classList.add('js');matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('viva')</script>
@@ -91,16 +91,16 @@ def nota_img(i,cl=''):
     return f'<img src="assets/img/{i}{"-800" if i in DIM else ""}.webp" width="{800 if i in DIM else 1088}" height="{round(800*DIM[i][1]/DIM[i][0]) if i in DIM else 816}" alt="" loading="lazy" decoding="async">'
 def lista_notas(tag): return ''.join(f'<a class="ct-nota" href="nota-{k}.html">{nota_img(n["i"])}<div><{tag}>{n["t"]}</{tag}><p>{n["b"]}</p></div>{FL}</a>' for k,n in NOTAS.items())
 
-ETAPAS=[('Piedra','--fondo:#EBE6DC;--texto:#2E231C','h1','Todo empieza en una piedra.','Desarrollos residenciales en Buenos Aires, pensados desde el material.',0,'Bloque de travertino en bruto'),
- ('Corte','--fondo:#DDD4C5;--texto:#2E231C','h2','La cortamos donde entra la luz.','Cada losa se corre unos centímetros. Así aparecen la sombra, el balcón y la vista.',1,'El bloque cortado en siete losas separadas'),
- ('Casa','--fondo:#CDBFAB;--texto:#2E231C','h2','Le damos aire, agua y verde.','Frentes de vidrio, pileta y jardín. Lo común, tan cuidado como lo privado.',2,'Las losas convertidas en un edificio con frentes de vidrio, pileta y jacarandás'),
- ('Luz','--fondo:#4B3A2F;--texto:#F5F2ED','h2','Y una tarde, alguien prende la luz de su casa.','Puede ser la tuya.',3,'El edificio al anochecer con todos los pisos encendidos')]
+ETAPAS=[('Piedra','--fondo:#14100D;--texto:#F5F2ED','h1','Todo empieza en una piedra.','Desarrollos residenciales en Buenos Aires, pensados desde el material.',0,'Bloque de travertino en bruto'),
+ ('Corte','--fondo:#211A15;--texto:#F5F2ED','h2','La cortamos donde entra la luz.','Cada losa se corre unos centímetros. Así aparecen la sombra, el balcón y la vista.',1,'El bloque cortado en siete losas separadas'),
+ ('Casa','--fondo:#3E3026;--texto:#F5F2ED','h2','Le damos aire, agua y verde.','Frentes de vidrio, pileta y jardín. Lo común, tan cuidado como lo privado.',2,'Las losas convertidas en un edificio con frentes de vidrio, pileta y jacarandás'),
+ ('Luz','--fondo:#14100D;--texto:#F5F2ED','h2','Y una tarde, alguien prende la luz de su casa.','Puede ser la tuya.',3,'El edificio al anochecer con todos los pisos encendidos')]
 def etapa(i,e):
     ex=f'<span class="ct-corte__pista"><i></i>Bajá para abrirla</span>' if i==0 else (f'<a class="ct-boton ct-boton--luz" href="{wa("Hola Cantera, quiero conocer los proyectos disponibles.")}" target="_blank" rel="noopener">{WI}<span>Quiero conocer los proyectos</span></a>' if i==3 else '')
     return f'<div class="ct-etapa" style="{e[1]}"><div><{e[2]}>{e[3]}</{e[2]}><p>{e[4]}</p>{ex}</div><img class="ct-etapa__fija" src="assets/img/etapa-{e[5]}.webp" width="974" height="873" alt="{e[6]}" loading="lazy" decoding="async"></div>'
 CORTE=f'''<!-- SECCION: corte -->
-<section class="ct-corte" data-tema="claro" data-ruta="assets/secuencia/" data-d-cuadros="96" data-m-cuadros="54" aria-label="De la piedra al edificio">
-<div class="ct-corte__fijo" data-tema="claro">
+<section class="ct-corte" data-tema="oscuro" data-ruta="assets/secuencia/" data-d-cuadros="96" data-m-cuadros="54" aria-label="De la piedra al edificio">
+<div class="ct-corte__fijo" data-tema="oscuro">
 <div class="ct-corte__marca" aria-hidden="true">{palabra(30).replace('<svg','<svg preserveAspectRatio="xMidYMax meet"')}</div>
 <picture><source media="(max-width: 599px)" srcset="assets/secuencia/m/000.webp" width="634" height="950"><img class="ct-corte__poster" src="assets/secuencia/d/000.webp" width="974" height="873" alt="" fetchpriority="high"></picture>
 <canvas class="ct-corte__lienzo" role="img" aria-label="Un bloque de travertino se corta en losas y se transforma en un edificio que se ilumina al anochecer"></canvas>
@@ -164,7 +164,7 @@ INDEX=f'''{CORTE}
 <section class="ct-cierre ct-diagonal" data-tema="oscuro">{img('terraza','')}<h2>¿En qué piso te imaginás?</h2><a class="ct-boton ct-boton--luz" href="{wa('Hola Cantera, quiero coordinar una visita.')}" target="_blank" rel="noopener">{WI}<span>Coordinar una visita</span></a></section>
 <!-- /SECCION: cierre -->'''
 PRE='<link rel="preload" as="image" href="assets/secuencia/d/000.webp" media="(min-width: 600px)" fetchpriority="high"><link rel="preload" as="image" href="assets/secuencia/m/000.webp" media="(max-width: 599px)" fetchpriority="high">\n'
-pagina('index.html','Cantera | Desarrollos residenciales en Buenos Aires','Departamentos pensados desde el material, en Buenos Aires. Conocé los proyectos, armá tu casa y escribinos por WhatsApp.',INDEX,scripts=('secuencia','arma'),cab=PRE)
+pagina('index.html','Cantera | Desarrollos residenciales en Buenos Aires','Departamentos pensados desde el material, en Buenos Aires. Conocé los proyectos, armá tu casa y escribinos por WhatsApp.',INDEX,scripts=('secuencia','arma'),cab=PRE,tema='oscuro')
 ks=list(OBRAS)
 for i,(k,v) in enumerate(OBRAS.items()):
     s=ks[(i+1)%3]; g=''.join(f'<li class="{"alta" if DIM[x][1]>DIM[x][0] else ""}"><div class="ct-losas">{img(x,a,"80vw")}</div><h3>{t}</h3><p>{d}</p></li>' for x,t,d,a,_ in ESP if x in v['g'] or x=='pileta')
@@ -187,6 +187,6 @@ kn=list(NOTAS)
 for i,(k,n) in enumerate(NOTAS.items()):
     s=kn[(i+1)%3]; im=img(n['i'],'Imagen ilustrativa del proyecto Bosques',lazy=False) if n['i'] in DIM else f'<img src="assets/img/{n["i"]}.webp" width="1088" height="816" alt="Maqueta de departamento vista desde arriba" style="object-fit:contain;background:var(--c-tiza)">'
     pagina(f'nota-{k}.html',f'{n["t"]} | Cantera',n['b'],f'<!-- SECCION: nota -->\n<article class="ct-articulo" data-tema="claro"><p class="ct-miga"><a href="notas.html">Notas</a></p><h1>{n["t"]}</h1><p class="ct-bajada">{n["b"]}</p><div class="ct-losas">{im}</div>{n["c"]}<p style="margin-top:2.5rem"><a class="ct-boton" href="{wa("Hola Cantera, leí una nota en la web y tengo una consulta.")}" target="_blank" rel="noopener">{WI}<span>Hacer una consulta</span></a></p></article>\n<!-- /SECCION: nota -->\n<a class="ct-sigue" data-tema="claro" style="background:var(--c-arena)" href="nota-{s}.html"><span>Seguí leyendo</span><strong style="font-size:var(--t-xl)">{NOTAS[s]["t"]}</strong></a>')
-open(OUT+'/assets/img/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="#4B3A2F"/><g fill="#D8CBB6" transform="translate(8 10)"><rect x="5" width="22" height="5"/><rect x="2" y="7.6" width="22" height="5"/><rect x="8" y="15.2" width="22" height="5"/><rect y="23" width="32" height="5"/></g></svg>')
+open(OUT+'/assets/img/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="#14100D"/><g fill="#D8CBB6" transform="translate(8 10)"><rect x="5" width="22" height="5"/><rect x="2" y="7.6" width="22" height="5"/><rect x="8" y="15.2" width="22" height="5"/><rect y="23" width="32" height="5"/></g></svg>')
 print('ok')
 open(OUT+'/assets/img/logo-cantera.svg','w').write(palabra(52).replace('<svg class="ct-palabra"','<svg xmlns="http://www.w3.org/2000/svg"').replace(' aria-hidden="true"','').replace('currentColor','#6E5D4D'))
