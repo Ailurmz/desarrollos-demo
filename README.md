@@ -7,7 +7,7 @@ Demo web de una desarrolladora inmobiliaria ficticia de Buenos Aires. HTML, CSS 
 ## Publicarla con GitHub Pages
 1. En el repositorio: **Settings > Pages**.
 2. En **Source**, elegí **Deploy from a branch**.
-3. Elegí la rama `main` y la carpeta `/docs`, y guardá.
+3. Elegí la rama `main` y la carpeta `/docs`, y guardá. Si queda en `/ (root)` también funciona: `index.html` lleva a `docs/`.
 
 En unos minutos queda en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`. Con el plan gratuito de GitHub, Pages necesita que el repositorio sea público. Las páginas llevan `noindex` para que no aparezcan en buscadores mientras sea una demo.
 
