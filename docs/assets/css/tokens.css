@@ -1,0 +1,17 @@
+/* Tokens de marca. En WordPress pasan a theme.json */
+@font-face{font-family:"Jost";src:url(../fonts/jost.woff2) format("woff2");font-weight:300 600;font-display:swap}
+:root{
+  /* color */
+  --c-lino:#F5F2ED; --c-arena:#EBE6DC; --c-tiza:#DDD4C5; --c-piedra:#D8CBB6; --c-marron:#6E5D4D; --c-cafe:#4B3A2F; --c-tostado:#33261E;
+  --c-tinta:#2E231C; --c-tinta-2:#635345; --c-acento:#7A6953; --c-error:#8E2A1C;
+  /* tipografia */
+  --f-display:"Jost",Futura,"Century Gothic",system-ui,sans-serif; --f-texto:var(--f-display); --p-titulo:300; --p-texto:400; --p-medio:500;
+  --t-xs:.875rem; --t-s:1rem; --t-m:clamp(1.125rem,1.04rem + .3vw,1.3125rem); --t-l:clamp(1.375rem,1.15rem + .95vw,2rem);
+  --t-xl:clamp(2.1rem,1.35rem + 3.1vw,4.25rem); --t-xxl:clamp(2.7rem,1.2rem + 6.2vw,7rem);
+  /* espacio */
+  --e-1:.5rem; --e-2:1rem; --e-3:1.5rem; --e-4:2.5rem; --e-5:4rem; --e-6:clamp(5rem,3rem + 7vw,10rem); --margen:clamp(1.25rem,4vw,4.5rem);
+  /* forma */
+  --radio:2px; --corte:clamp(2.5rem,6vw,7rem); --linea:1px solid color-mix(in srgb,currentColor 24%,transparent);
+  /* movimiento: cortar y correr, sin rebotes */
+  --m-curva:cubic-bezier(.65,.02,.16,1); --m-suave:cubic-bezier(.25,.6,.3,1); --m-micro:220ms; --m-medio:560ms; --m-largo:900ms;
+}

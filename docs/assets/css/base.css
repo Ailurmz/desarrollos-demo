@@ -1,0 +1,15 @@
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--c-cafe);color:var(--c-tinta);font:400 var(--t-m)/1.55 var(--f-texto);-webkit-font-smoothing:antialiased}
+main{background:var(--c-arena);overflow-x:clip}
+h1,h2,h3,p,figure,ul,ol,dl,dd,fieldset{margin:0;padding:0}
+ul,ol{list-style:none} fieldset{border:0;min-width:0}
+h1,h2,h3{font-family:var(--f-display);font-weight:var(--p-titulo);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty} img{display:block;max-width:100%;height:auto} a{color:inherit} button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--c-acento);outline-offset:4px}
+[data-tema=oscuro] :focus-visible,[data-tema=oscuro]:focus-visible{outline-color:var(--c-piedra)}
+[id]{scroll-margin-top:5rem}
+.ct-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ct-saltar{position:fixed;left:1rem;top:-5rem;z-index:100;background:var(--c-lino);padding:.8rem 1.2rem} .ct-saltar:focus{top:1rem}
+.ct-pend{font-size:.92em;border-bottom:1px dashed currentColor}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
